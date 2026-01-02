@@ -1,0 +1,118 @@
+--// ZAY HUB - Animated Speed Boost GUI (One Script)
+
+local player = game.Players.LocalPlayer
+local char = player.Character or player.CharacterAdded:Wait()
+local hum = char:WaitForChild("Humanoid")
+
+-- GUI Setup
+local gui = Instance.new("ScreenGui")
+gui.Name = "ZayHub"
+gui.Parent = player:WaitForChild("PlayerGui")
+
+-- Main Frame
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 260, 0, 160)
+frame.Position = UDim2.new(0.5, -130, 0.5, -80)
+frame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+frame.BorderSizePixel = 0
+frame.AnchorPoint = Vector2.new(0.5, 0.5)
+frame.Parent = gui
+frame.Visible = false
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+local stroke = Instance.new("UIStroke")
+stroke.Thickness = 3
+stroke.Color = Color3.fromRGB(0, 170, 255)
+stroke.Parent = frame
+
+-- Title
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundTransparency = 1
+title.Text = "Zay Hub"
+title.Font = Enum.Font.GothamBlack
+title.TextScaled = true
+title.TextColor3 = Color3.fromRGB(0, 170, 255)
+title.Parent = frame
+
+-- Speed Boost Label
+local speedLabel = Instance.new("TextLabel")
+speedLabel.Size = UDim2.new(1, 0, 0, 30)
+speedLabel.Position = UDim2.new(0, 0, 0, 45)
+speedLabel.BackgroundTransparency = 1
+speedLabel.Text = "Speed Boost"
+speedLabel.Font = Enum.Font.GothamBold
+speedLabel.TextScaled = true
+speedLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+speedLabel.Parent = frame
+
+-- Toggle Button
+local toggleBtn = Instance.new("TextButton")
+toggleBtn.Size = UDim2.new(1, -40, 0, 45)
+toggleBtn.Position = UDim2.new(0, 20, 0, 80)
+toggleBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+toggleBtn.Text = "Turn ON"
+toggleBtn.Font = Enum.Font.GothamBold
+toggleBtn.TextScaled = true
+toggleBtn.TextColor3 = Color3.new(1,1,1)
+toggleBtn.Parent = frame
+
+local toggleCorner = Instance.new("UICorner")
+toggleCorner.CornerRadius = UDim.new(0, 8)
+toggleCorner.Parent = toggleBtn
+
+local toggleStroke = Instance.new("UIStroke")
+toggleStroke.Thickness = 2
+toggleStroke.Color = Color3.fromRGB(0, 170, 255)
+toggleStroke.Parent = toggleBtn
+
+-- Rainbow Footer
+local footer = Instance.new("TextLabel")
+footer.Size = UDim2.new(1, 0, 0, 20)
+footer.Position = UDim2.new(0, 0, 1, -22)
+footer.BackgroundTransparency = 1
+footer.Text = "Made by Zay"
+footer.Font = Enum.Font.GothamBold
+footer.TextScaled = true
+footer.Parent = frame
+
+-- Rainbow Effect
+task.spawn(function()
+    while true do
+        for i = 0, 255, 2 do
+            footer.TextColor3 = Color3.fromHSV(i/255, 1, 1)
+            task.wait(0.02)
+        end
+    end
+end)
+
+-- Pop-up Animation
+task.wait(1)
+frame.Visible = true
+frame.Size = UDim2.new(0, 0, 0, 0)
+
+local tweenService = game:GetService("TweenService")
+local tweenInfo = TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+
+local tween = tweenService:Create(frame, tweenInfo, {Size = UDim2.new(0, 260, 0, 160)})
+tween:Play()
+
+-- Toggle Logic
+local boosted = false
+
+toggleBtn.MouseButton1Click:Connect(function()
+    if boosted == false then
+        boosted = true
+        hum.WalkSpeed = 27.3
+        toggleBtn.Text = "Turn OFF"
+        toggleBtn.BackgroundColor3 = Color3.fromRGB(255, 80, 80)
+    else
+        boosted = false
+        hum.WalkSpeed = 16
+        toggleBtn.Text = "Turn ON"
+        toggleBtn.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+    end
+end)
